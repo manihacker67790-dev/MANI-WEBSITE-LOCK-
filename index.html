@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#070912">
+<title>MANI Website Saver</title>
+<style>
+:root{--bg:#070912;--panel:#101525;--panel2:#0a1020;--line:#29334d;--txt:#edf4ff;--muted:#91a0bf;--cyan:#00e5ff;--violet:#9b5cff;--pink:#ff3b9d;--green:#4df4b4;--red:#ff5d7d}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 12% 0,#142148 0,transparent 42%),radial-gradient(ellipse at 95% 15%,#2b1041 0,transparent 36%),var(--bg);color:var(--txt);font:15px system-ui,-apple-system,Segoe UI,Roboto,Arial;min-height:100vh}button,input,textarea,select{font:inherit}button{cursor:pointer}.hidden{display:none!important}
+#loader{position:fixed;inset:0;z-index:99;display:grid;place-items:center;background:#050711;transition:opacity .5s}.loadbox{text-align:center}.loadphoto{width:112px;height:112px;object-fit:cover;border-radius:28px;border:2px solid #00e5ff8a;box-shadow:0 0 35px #00e5ff44;animation:glow 1.3s ease-in-out infinite alternate}.loadtitle{font-size:21px;font-weight:850;letter-spacing:1px;margin:18px 0 8px}.loadtitle span{color:var(--cyan)}.loadline{width:190px;height:4px;background:#182139;border-radius:20px;margin:15px auto;overflow:hidden}.loadline i{display:block;height:100%;width:45%;background:linear-gradient(90deg,var(--cyan),var(--violet));animation:load 1.2s ease-in-out infinite}.loadsmall{font-size:11px;color:#7f8da9;letter-spacing:3px}@keyframes glow{to{transform:scale(1.04);box-shadow:0 0 48px #a855f755}}@keyframes load{from{transform:translateX(-100%)}to{transform:translateX(240%)}}
+.login-wrap{min-height:100vh;display:grid;place-items:center;padding:20px}.login{width:min(440px,100%);background:linear-gradient(145deg,#151d33ed,#090e1bed);border:1px solid #34415f;border-radius:25px;padding:28px;box-shadow:0 22px 80px #0008,0 0 50px #00e5ff0c}.brandimg{width:62px;height:62px;object-fit:cover;border-radius:18px;border:1px solid #00e5ff70;box-shadow:0 0 25px #00e5ff25}.login h1{font-size:28px;line-height:1.15;margin:18px 0 8px}.sub{color:var(--muted);font-size:13px;line-height:1.6;margin:0 0 20px}.field{display:flex;flex-direction:column;gap:7px;margin:13px 0}.field label{font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:#a8b6d3}.field input,.field textarea,.field select{width:100%;background:#070c18;border:1px solid #2a3550;color:var(--txt);border-radius:12px;padding:13px;outline:none}.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #00e5ff13}.field textarea{min-height:135px;resize:vertical}.btn{border:0;border-radius:12px;padding:12px 15px;font-weight:800;color:#071019;background:linear-gradient(105deg,var(--cyan),#9b7bff);box-shadow:0 7px 24px #00e5ff18}.btn:hover{filter:brightness(1.08)}.btn.full{width:100%;margin-top:7px}.btn.secondary{background:#192239;color:#dce7ff;border:1px solid #33405d;box-shadow:none}.btn.danger{background:#3a1928;color:#ff9ab0;border:1px solid #71324a;box-shadow:none}.btn.small{padding:8px 10px;border-radius:9px;font-size:12px}.error{color:#ff7896;font-size:13px;min-height:18px;margin-top:10px}.hint{font-size:11px;color:#7785a4;line-height:1.6;margin-top:14px}
+.app{max-width:1180px;margin:auto;padding:20px 16px 40px}.top{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:20px}.brand{display:flex;align-items:center;gap:12px}.brand img{width:48px;height:48px;object-fit:cover;border-radius:15px;border:1px solid #00e5ff6e}.brand h1{font-size:clamp(20px,4vw,28px);margin:0;letter-spacing:-.6px}.brand p{font-size:11px;color:var(--muted);margin:3px 0 0}.actions{display:flex;gap:8px;flex-wrap:wrap}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}.stat,.panel{background:linear-gradient(145deg,#11182bcc,#0b1020ed);border:1px solid var(--line);border-radius:18px}.stat{padding:14px}.stat b{display:block;font-size:23px}.stat span{font-size:11px;color:var(--muted)}.panel{padding:18px;margin-bottom:16px;box-shadow:0 12px 32px #0002}.panelhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}.panelhead h2{font-size:16px;margin:0}.badge{font-size:10px;letter-spacing:.8px;color:var(--cyan);border:1px solid #00e5ff40;background:#00e5ff0c;border-radius:999px;padding:5px 9px}.typegrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}.typebtn{padding:11px 8px;border:1px solid #2b3650;background:#0a1020;color:#aab8d4;border-radius:12px;font-size:12px;font-weight:750}.typebtn.active{color:var(--cyan);border-color:#00e5ff88;background:#00e5ff0e;box-shadow:inset 0 0 20px #00e5ff08}.formgrid{display:grid;grid-template-columns:1fr 1.5fr auto;gap:12px;align-items:end}.formgrid .field{margin:0}.formgrid .btn{height:47px}.helper{font-size:11px;color:#7e8ba7;margin:10px 0 0;line-height:1.6}.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:13px}.search{flex:1;min-width:180px;background:#070c18;border:1px solid #2a3550;color:var(--txt);border-radius:11px;padding:11px 13px;outline:none}.tabs{display:flex;gap:6px}.tab{border:1px solid #2b3650;background:#131a2c;color:#9eacc8;border-radius:10px;padding:9px 12px;font-size:12px}.tab.active{color:var(--cyan);border-color:#00e5ff70;background:#00e5ff10}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.item{min-width:0;background:#0a1020;border:1px solid #28334d;border-radius:15px;padding:14px;display:flex;flex-direction:column;gap:9px}.itemtop{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}.itemname{font-weight:800;overflow-wrap:anywhere}.typechip{font-size:9px;color:#c5b0ff;background:#a855f718;border:1px solid #a855f745;border-radius:7px;padding:4px 6px;white-space:nowrap}.itemdesc{font-size:12px;color:#8493b2;overflow-wrap:anywhere;white-space:pre-wrap;max-height:80px;overflow:hidden}.itemlink{font-size:12px;color:#70eaff;overflow-wrap:anywhere;text-decoration:none}.itemlink:hover{text-decoration:underline}.itemactions{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:3px}.empty{grid-column:1/-1;text-align:center;padding:35px 8px;color:#8290ad}.empty strong{display:block;color:#dce7ff;margin-bottom:6px}.footer{text-align:center;color:#697795;font-size:12px;padding:15px}.footer b{color:#dce7ff}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#18223a;border:1px solid #3b4b70;color:#edf5ff;padding:12px 16px;border-radius:12px;box-shadow:0 12px 40px #0009;z-index:120;font-size:13px;max-width:90vw}
+@media(max-width:720px){.formgrid{grid-template-columns:1fr}.formgrid .btn{width:100%}.cards{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.typegrid{grid-template-columns:repeat(2,1fr)}.top{align-items:flex-start}.brand p{display:none}.actions .btn{font-size:11px;padding:9px}.panel{padding:14px}}
+</style>
+</head>
+<body>
+<div id="loader">
+ <div class="loadbox">
+  <img class="loadphoto" src="https://i.postimg.cc/VLVnykrh/6.png" alt="MANI logo">
+  <div class="loadtitle">MANI <span>WEBSITE SAVER</span></div>
+  <div class="loadline"><i></i></div>
+  <div class="loadsmall">INITIALIZING YOUR SAVER</div>
+ </div>
+</div>
+<section id="loginScreen" class="login-wrap hidden">
+ <div class="login">
+  <img class="brandimg" src="https://i.postimg.cc/VLVnykrh/6.png" alt="MANI logo">
+  <h1>MANI Website Saver</h1><p class="sub">Your personal vault for websites, ZIP archives, HTML and source code.</p>
+  <form id="loginForm">
+   <div class="field"><label for="username">Username</label><input id="username" autocomplete="username" placeholder="Username" required></div>
+   <div class="field"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" placeholder="Password" required></div>
+   <button class="btn full" type="submit">UNLOCK YOUR VAULT ↗</button><div id="loginError" class="error"></div>
+  </form>
+  <p class="hint">Local browser login. For true server security, host with backend authentication. Keep a backup before clearing browser data.</p>
+ </div>
+</section>
+<main id="appScreen" class="app hidden">
+ <header class="top">
+  <div class="brand"><img src="https://i.postimg.cc/VLVnykrh/6.png" alt="MANI"><div><h1>MANI Website Saver</h1><p>YOUR PERSONAL DIGITAL COLLECTION</p></div></div>
+  <div class="actions"><button id="backupBtn" class="btn secondary small">Export backup</button><button id="importBtn" class="btn secondary small">Import backup</button><input id="backupFile" type="file" accept=".json,application/json" class="hidden"><button id="lockBtn" class="btn secondary small">Lock</button></div>
+ </header>
+ <section class="stats">
+  <div class="stat"><b id="countAll">0</b><span>Total saved</span></div><div class="stat"><b id="countWeb">0</b><span>Websites</span></div><div class="stat"><b id="countFiles">0</b><span>ZIP / HTML / Source</span></div><div class="stat"><b id="countTrash">0</b><span>Recently deleted</span></div>
+ </section>
+ <section class="panel">
+  <div class="panelhead"><h2>＋ Add to your collection</h2><span class="badge">SEPARATE CATEGORIES</span></div>
+  <div class="typegrid">
+   <button class="typebtn active" data-type="website">🌐 Website</button><button class="typebtn" data-type="zip">📦 ZIP file</button><button class="typebtn" data-type="html">〈〉 HTML code</button><button class="typebtn" data-type="source">⌘ Source code</button>
+  </div>
+  <form id="saveForm">
+   <div class="formgrid">
+    <div class="field"><label for="entryName">Name</label><input id="entryName" maxlength="150" placeholder="Enter item name" required></div>
+    <div class="field" id="urlField"><label for="entryUrl">Website URL</label><input id="entryUrl" inputmode="url" placeholder="https://example.com"></div>
+    <div class="field hidden" id="fileField"><label for="entryFile">Choose file</label><input id="entryFile" type="file"></div>
+    <button class="btn" type="submit">Save item</button>
+   </div>
+   <div class="field hidden" id="codeField"><label id="codeLabel" for="entryCode">Code</label><textarea id="entryCode" spellcheck="false" placeholder="Paste your code here…"></textarea></div>
+   <p id="formHint" class="helper">Save website link with a custom name. You can store 100+ entries.</p>
+  </form>
+ </section>
+ <section class="panel">
+  <div class="panelhead"><h2 id="listTitle">Saved collection</h2><span class="badge" id="listCount">0 ITEMS</span></div>
+  <div class="toolbar"><input id="search" class="search" placeholder="Search name, URL or code…"><div class="tabs"><button class="tab active" data-view="saved">Saved</button><button class="tab" data-view="recent">Recently deleted</button></div></div>
+  <div id="cards" class="cards"></div>
+ </section>
+ <footer class="footer">Made by <b>MANI</b> · Data saved in this browser</footer>
+</main>
+<div id="toast" class="toast hidden"></div>
+<script>
+(()=>{"use strict";
+const USER="MANI",PASS="MANI1234",DB_NAME="maniWebsiteSaverDB",STORE="entries";
+let type="website",view="saved",db,lockTimer,toastTimer,entries=[],recent=[];
+const $=id=>document.getElementById(id);
+const typeNames={website:"Website",zip:"ZIP file",html:"HTML code",source:"Source code"};
+function toast(msg){$("toast").textContent=msg;$("toast").classList.remove("hidden");clearTimeout(toastTimer);toastTimer=setTimeout(()=>$("toast").classList.add("hidden"),2600)}
+function openDB(){return new Promise((resolve,reject)=>{const r=indexedDB.open(DB_NAME,1);r.onupgradeneeded=()=>{const d=r.result;if(!d.objectStoreNames.contains(STORE))d.createObjectStore(STORE,{keyPath:"id"});};r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);})}
+function allDB(){return new Promise((resolve,reject)=>{const r=db.transaction(STORE,"readonly").objectStore(STORE).getAll();r.onsuccess=()=>resolve(r.result||[]);r.onerror=()=>reject(r.error);})}
+function putDB(item){return new Promise((resolve,reject)=>{const tx=db.transaction(STORE,"readwrite");tx.objectStore(STORE).put(item);tx.oncomplete=()=>resolve();tx.onerror=()=>reject(tx.error);})}
+function delDB(id){return new Promise((resolve,reject)=>{const tx=db.transaction(STORE,"readwrite");tx.objectStore(STORE).delete(id);tx.oncomplete=()=>resolve();tx.onerror=()=>reject(tx.error);})}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,10)}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function safeURL(raw){let s=raw.trim();if(!/^https?:\/\//i.test(s))s="https://"+s;const u=new URL(s);if(!["http:","https:"].includes(u.protocol))throw Error("Only http and https links are supported.");return u.href}
+function setType(t){type=t;document.querySelectorAll(".typebtn").forEach(b=>b.classList.toggle("active",b.dataset.type===t));
+ $("urlField").classList.toggle("hidden",t!=="website");$("fileField").classList.toggle("hidden",!(t==="zip"||t==="html"||t==="source"));$("codeField").classList.toggle("hidden",!(t==="html"||t==="source"));
+ $("entryFile").accept=t==="zip"?".zip,application/zip,application/x-zip-compressed":t==="html"?".html,.htm,text/html":".js,.py,.css,.json,.ts,.php,.java,.cpp,.c,.txt,.md,.xml,.yml,.yaml,.sh,.html,.zip,*/*";
+ $("codeLabel").textContent=t==="html"?"HTML code":"Source code";
+ $("formHint").textContent=t==="website"?"Save a website link with a custom name.":"Choose a file and/or paste its content. File storage uses this browser's IndexedDB.";
+ $("entryUrl").required=t==="website";$("entryFile").required=(t==="zip");}
+function refreshCounts(){const saved=entries.filter(x=>!x.deleted),trash=entries.filter(x=>x.deleted);$("countAll").textContent=saved.length;$("countWeb").textContent=saved.filter(x=>x.type==="website").length;$("countFiles").textContent=saved.filter(x=>x.type!=="website").length;$("countTrash").textContent=trash.length}
+async function refresh(){entries=await allDB();refreshCounts();render()}
+function render(){const q=$("search").value.trim().toLowerCase(),list=entries.filter(x=>view==="recent"?!!x.deleted:!x.deleted).filter(x=>(x.name+" "+(x.url||"")+" "+(x.code||"")+" "+(x.fileName||"")).toLowerCase().includes(q));
+ $("listTitle").textContent=view==="saved"?"Saved collection":"Recently deleted";document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.view===view));$("listCount").textContent=list.length+" ITEMS";
+ if(!list.length){$("cards").innerHTML='<div class="empty"><strong>'+(view==="saved"?"Your collection is empty":"Recently deleted is empty")+'</strong>'+(q?"Try a different search.":"Choose a category above and save your first item.")+'</div>';return}
+ $("cards").innerHTML=list.map(x=>`<article class="item"><div class="itemtop"><div class="itemname">${esc(x.name)}</div><span class="typechip">${esc(typeNames[x.type]||"Item")}</span></div>
+ ${x.url?`<a class="itemlink" href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(x.url)}</a>`:""}
+ ${x.fileName?`<div class="itemdesc">📄 ${esc(x.fileName)} · ${formatSize(x.fileSize||0)}</div>`:""}
+ ${x.code?`<div class="itemdesc">${esc(x.code.slice(0,240))}${x.code.length>240?"…":""}</div>`:""}
+ <div class="itemactions">${!x.deleted?`<button class="btn small" data-act="open" data-id="${x.id}">${x.type==="website"?"Open ↗":"Download"}</button><button class="btn secondary small" data-act="edit" data-id="${x.id}">Edit name</button><button class="btn danger small" data-act="delete" data-id="${x.id}">Delete</button>`:`<button class="btn small" data-act="restore" data-id="${x.id}">Restore</button><button class="btn danger small" data-act="purge" data-id="${x.id}">Delete forever</button>`}</div></article>`).join("")}
+function formatSize(n){if(n<1024)return n+" B";if(n<1048576)return(n/1024).toFixed(1)+" KB";return(n/1048576).toFixed(1)+" MB"}
+function startLock(){clearTimeout(lockTimer);lockTimer=setTimeout(lockApp,5*60*1000)}
+function lockApp(){clearTimeout(lockTimer);entries=[];recent=[];db?.close();db=null;$("appScreen").classList.add("hidden");$("loginScreen").classList.remove("hidden");$("username").value="";$("password").value="";toast("Vault locked.")}
+$("loginForm").addEventListener("submit",async e=>{e.preventDefault();if($("username").value.trim()!==USER||$("password").value!==PASS){$("loginError").textContent="Incorrect username or password.";return}
+ try{db=await openDB();$("loginError").textContent="";$("loginScreen").classList.add("hidden");$("appScreen").classList.remove("hidden");await refresh();startLock()}catch(err){$("loginError").textContent="Browser storage unavailable. Please use a modern browser."}});
+$("lockBtn").addEventListener("click",lockApp);
+["click","keydown","touchstart"].forEach(ev=>document.addEventListener(ev,()=>{if(!$("appScreen").classList.contains("hidden"))startLock()},{passive:true}));
+document.querySelectorAll(".typebtn").forEach(b=>b.addEventListener("click",()=>setType(b.dataset.type)));
+$("saveForm").addEventListener("submit",async e=>{e.preventDefault();const name=$("entryName").value.trim();if(!name){toast("Enter a name first.");return}
+ const item={id:uid(),type,name,created:Date.now(),deleted:false};
+ try{
+  if(type==="website"){item.url=safeURL($("entryUrl").value)}
+  else{
+   const f=$("entryFile").files[0];if(f){item.fileName=f.name;item.fileSize=f.size;item.blob=f;}
+   const code=$("entryCode").value;if(code.trim())item.code=code;
+   if(!f&&!code.trim()){toast("Choose a file or paste code.");return}
+   if(type==="zip"&&f&&!f.name.toLowerCase().endsWith(".zip")){toast("Please choose a .zip file.");return}
+  }
+  await putDB(item);e.target.reset();setType(type);view="saved";await refresh();render();toast("Saved successfully.");
+ }catch(err){toast(err.message||"Could not save. Browser storage may be full.");}
+});
+$("cards").addEventListener("click",async e=>{const b=e.target.closest("button[data-act]");if(!b)return;const item=entries.find(x=>x.id===b.dataset.id);if(!item)return;const act=b.dataset.act;
+ try{
+  if(act==="open"){if(item.type==="website")window.open(item.url,"_blank","noopener,noreferrer");else if(item.blob){const url=URL.createObjectURL(item.blob),a=document.createElement("a");a.href=url;a.download=item.fileName||item.name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1500)}else if(item.code){const blob=new Blob([item.code],{type:item.type==="html"?"text/html":"text/plain"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=item.name+(item.type==="html"?".html":".txt");a.click();setTimeout(()=>URL.revokeObjectURL(url),1500)}return}
+  if(act==="edit"){const n=prompt("Edit item name:",item.name);if(n===null)return;item.name=n.trim()||item.name;await putDB(item);await refresh();render();toast("Name updated.");return}
+  if(act==="delete"){item.deleted=true;item.deletedAt=Date.now();await putDB(item);await refresh();render();toast("Moved to Recently deleted.");return}
+  if(act==="restore"){item.deleted=false;delete item.deletedAt;await putDB(item);await refresh();render();toast("Restored successfully.");return}
+  if(act==="purge"){if(!confirm("Delete this item permanently?"))return;await delDB(item.id);await refresh();render();toast("Deleted forever.");}
+ }catch(err){toast("Action failed. "+(err.message||""))}
+});
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{view=b.dataset.view;render()}));$("search").addEventListener("input",render);
+$("backupBtn").addEventListener("click",async()=>{try{const rows=await allDB();const backup=[];for(const x of rows){const y={...x};if(y.blob){y.blobData=await blobToDataURL(y.blob);delete y.blob;}backup.push(y)}const blob=new Blob([JSON.stringify({format:"mani-saver-backup-v1",items:backup},null,2)],{type:"application/json"});downloadBlob(blob,"mani-website-saver-backup.json");toast("Backup exported.");}catch(err){toast("Backup failed. Large files may exceed memory.");}});
+function blobToDataURL(blob){return new Promise((res,rej)=>{const r=new File
